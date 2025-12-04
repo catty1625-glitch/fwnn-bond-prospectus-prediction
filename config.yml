@@ -1,0 +1,59 @@
+# Configuration for FWNN Bond Prospectus Prediction
+
+# Feature Engineering
+features:
+  use_finbert: false  # Set to true to enable FinBERT (requires internet for first run)
+  max_tfidf_features: 1000
+  svd_components: 50
+  similarity_threshold: 0.8
+  competitive_lexicon:
+    auto_expand: true
+    seed_terms_file: null  # Path to seed terms file (optional)
+
+# Data Processing
+data:
+  prospectus_dir: "./data/prospectuses"
+  processed_dir: "./data/processed"
+  master_sheet_path: "./data/master_sheet.csv"
+  min_prospectuses: 1  # Minimum number of prospectuses required
+
+# Model Configuration
+model:
+  architecture: "enhanced_fwnn"
+  input_dim: null  # Auto-determined from features
+  hidden_layers: [128, 64, 32]
+  dropout_rate: 0.3
+  fuzzy_membership: "gaussian"  # Options: gaussian, triangular, trapezoidal
+  n_fuzzy_rules: 16
+  wavelet_type: "db4"  # Daubechies 4
+  wavelet_levels: 3
+
+# Training Configuration
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 100
+  early_stopping_patience: 10
+  validation_split: 0.2
+  test_split: 0.2
+  random_seed: 42
+
+# Synthetic Target Generation (if no target column in master_sheet)
+synthetic_target:
+  enabled: true
+  seed: 42
+  method: "financial_health_based"  # Options: financial_health_based, random_normal
+
+# Evaluation
+evaluation:
+  metrics: ["mse", "rmse", "r2"]
+  export_fuzzy_rules: true
+  export_feature_importance: true
+
+# Output Paths
+outputs:
+  models_dir: "./outputs/models"
+  predictions_dir: "./outputs/predictions"
+  figures_dir: "./outputs/figures"
+  logs_dir: "./outputs/logs"
+
